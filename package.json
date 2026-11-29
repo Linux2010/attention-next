@@ -1,8 +1,8 @@
 {
-  "name": "ruoyi-next",
-  "version": "0.1.2",
+  "name": "attention-next",
+  "version": "0.2.0",
   "private": false,
-  "description": "RuoYi admin backend rebuilt with Next.js 15, Prisma 6 and a schema-driven CRUD engine",
+  "description": "Schema-driven admin backend built with Next.js 15, Prisma 6 and a RuoYi-compatible CRUD engine",
   "license": "MIT",
   "scripts": {
     "dev": "next dev -p 3000",
@@ -61,6 +61,7 @@
     "sharp": "^0.35.5",
     "source-map-js": "^1.2.2",
     "postcss": "^8.5.32",
-    "deepmerge-ts": "^8.0.2"
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.5"
   }
 }

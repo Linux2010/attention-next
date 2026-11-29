@@ -52,6 +52,6 @@ describe("getCookieOptions", () => {
   });
 
   it("keeps the cookie name stable (middleware reads the same name)", () => {
-    expect(AUTH_COOKIE_NAME).toBe("ruoyi-next-token");
+    expect(AUTH_COOKIE_NAME).toBe("attention-next-token");
   });
 });

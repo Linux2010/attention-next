@@ -133,7 +133,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(!sidebarOpen)}>
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
-          <Link href="/" className="text-xl font-bold">RuoYi Next</Link>
+          <Link href="/" className="text-xl font-bold">Attention Next</Link>
           {user && <span className="text-sm">{user.nickName}</span>}
         </div>
       </header>
@@ -145,7 +145,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           }`}
         >
           <div className="hidden md:flex h-14 items-center justify-between border-b px-4">
-            <Link href="/" className="text-xl font-bold">RuoYi Next</Link>
+            <Link href="/" className="text-xl font-bold">Attention Next</Link>
             <ThemeSwitcher />
           </div>
 

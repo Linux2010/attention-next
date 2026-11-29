@@ -1,6 +1,6 @@
 /** middleware 依赖 jose（ESM）；本测试只校验路径契约，故打桩 jwt 模块。 */
 jest.mock("@/lib/auth/jwt", () => ({
-  AUTH_COOKIE_NAME: "ruoyi-next-token",
+  AUTH_COOKIE_NAME: "attention-next-token",
   verifyToken: jest.fn(async () => null),
 }));
 

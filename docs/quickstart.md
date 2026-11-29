@@ -42,7 +42,7 @@ npm run build
 
 | 检查 | 期望 |
 |---|---|
-| `GET /api/health` | 200，返回 `{ok:true,service:"ruoyi-next",time:...}`，无需登录 |
+| `GET /api/health` | 200，返回 `{ok:true,service:"attention-next",time:...}`，无需登录 |
 | `GET /api/system/users` | 未登录返回 401 |
 | `GET /api/endpoints` | 登录后返回由注册表生成的端点清单 |
 | `/admin/[model]` | 登录后显示对应模块列表页 |

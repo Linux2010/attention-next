@@ -17,7 +17,7 @@ export function ThemeSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("ruoyi-next-theme") || "";
+    const saved = localStorage.getItem("attention-next-theme") || "";
     setCurrentTheme(saved);
     if (saved) {
       document.documentElement.classList.add(saved);
@@ -35,7 +35,7 @@ export function ThemeSwitcher() {
       document.documentElement.classList.add(key);
     }
 
-    localStorage.setItem("ruoyi-next-theme", key);
+    localStorage.setItem("attention-next-theme", key);
     setCurrentTheme(key);
     setIsOpen(false);
   };

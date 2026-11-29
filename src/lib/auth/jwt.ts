@@ -54,4 +54,4 @@ export function getCookieOptions() {
   };
 }
 
-export const AUTH_COOKIE_NAME = "ruoyi-next-token";
+export const AUTH_COOKIE_NAME = "attention-next-token";

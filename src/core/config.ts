@@ -9,5 +9,5 @@ export const CORE_CONFIG = {
   /** 字典数据端点前缀，useDict 会拼接 /{dictType} */
   dictBasePath: "/api/dict/type",
   /** 健康检查等服务标识 */
-  serviceName: "ruoyi-next",
+  serviceName: "attention-next",
 };

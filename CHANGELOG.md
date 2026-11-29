@@ -1,6 +1,39 @@
 # Changelog
 
-本文件记录 ruoyi-next 的版本变化。版本号遵循 SemVer。
+本文件记录 attention-next 的版本变化。版本号遵循 SemVer。
+
+## [0.2.0] - 2026-11-29
+
+品牌重塑版本：仓库由 `ruoyi-next` 更名为 **`attention-next`**。
+
+> attention —— Transformer 的核心机制；管理端的本质是「聚焦视图」。
+> Tagline: *Register once, focus everywhere.*
+
+### 变更
+
+- 仓库名 / 包名 / 品牌名统一为 `attention-next`（GitHub 旧 URL 自动 301 重定向）。
+- 会话 Cookie 名 `ruoyi-next-token` → **`attention-next-token`**。
+- 主题偏好键 `ruoyi-next-theme` → **`attention-next-theme`**。
+- 测试数据库名 `ruoyi_next_test` → `attention_next_test`（CI / jest.setup / .env.example 同步）。
+- 首页、登录页、布局、侧边栏、health 自描述的品牌字样全部更新。
+
+### 保留
+
+- **RuoYi 表兼容性不变**：`sys_*` / `qrtz_*` 表模型、逻辑删除 `'0'/'2'` 语义、
+  dict 接口对齐说明、BCrypt 兼容性说明全部保留 —— 零数据迁移的核心卖点未受影响。
+- v0.1.x 的 tag 与 Release 历史保留。
+
+### 升级注意
+
+- ⚠️ Cookie 名与主题键变更 → 升级后**需重新登录一次**，主题偏好重置一次。
+- npm 包名变化：依赖本仓库的消费者需更新 package.json 中的依赖名。
+- 本次为品牌与标识变更，无 API / schema 破坏性改动；版本号按 0.x minor 递增。
+
+### 附带安全修复
+
+- 🔴 `effect@3.21.0` 的 ReDoS 漏洞（GHSA-7589-6fvf-x4pw，经 `@prisma/config` → `prisma` 传递，
+  3 high）通过 `overrides` 锁定至 `^3.22.5` 清零。`npm audit --omit=dev` 恢复 0 漏洞，
+  Prisma 保持 6.x 未跨大版本。此漏洞为发布后 npm advisory 库新增，非品牌改名引入。
 
 ## [0.1.2] - 2026-11-09
 

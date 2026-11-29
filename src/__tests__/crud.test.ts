@@ -2,7 +2,7 @@ import { crud } from "@/lib/crud";
 import { MODULES } from "@/lib/modules";
 
 describe("schema-driven CRUD instance", () => {
-  it("exposes RuoYi system modules", () => {
+  it("exposes system modules", () => {
     expect(crud.getModule("menus")?.model).toBe("sys_menu");
     expect(crud.getModule("dicts")?.model).toBe("sys_dict_type");
   });

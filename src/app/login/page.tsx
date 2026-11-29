@@ -48,7 +48,7 @@ export default function LoginPage() {
           <div className="mx-auto w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
             <Lock className="h-6 w-6 text-primary-foreground" />
           </div>
-          <CardTitle className="text-2xl">RuoYi Next</CardTitle>
+          <CardTitle className="text-2xl">Attention Next</CardTitle>
           <p className="text-sm text-muted-foreground">二手商品管理系统</p>
         </CardHeader>
         <CardContent>
