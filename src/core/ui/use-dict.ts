@@ -15,7 +15,7 @@ export interface DictHookResult {
 /**
  * 通用字典 Hook 工厂（技术核心）
  *
- * 对齐 RuoYi GET /system/dict/data/type/{dictType} 语义：
+ * 对齐 GET /system/dict/data/type/{dictType} 语义：
  * 由应用注入端点前缀，返回 useDict(dictType) 供表单 select 使用。
  */
 export function createDictHook(

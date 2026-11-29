@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 
 /**
  * Verify password against BCrypt hash stored in database.
- * Compatible with Spring Security BCryptPasswordEncoder (RuoYi Java backend).
+ * Compatible with Spring Security BCryptPasswordEncoder (Java backend).
  */
 export async function verifyPassword(
   plainPassword: string,

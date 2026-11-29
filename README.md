@@ -1,12 +1,12 @@
 # Attention Next
 
-**用 Next.js 15 + Prisma 6 实现的 RuoYi 兼容管理端骨架，核心能力是「注册即出 API + 管理页」。**
+**AI 时代的通用 Agent 产品基座：把注意力放在快速迭代的产品形态，而不是重复造基座。**
 
-这不是一个业务系统：仓库里不含任何具体业务表、业务页面或内部部署信息。它是一份**开源技术内核**，
-你可以 fork 它，接入自己的业务模块，而不必把核心代码复制来复制去。
+这不是一个业务系统：仓库里不含任何具体业务表、业务页面或内部部署信息。它是一份**开源技术内核**——
+一套稳定、无聊、可组合的基座，让人与 agent 都能把精力花在产品形态上。
 
-> A schema-driven admin starter for RuoYi-compatible databases. Define a `ModuleDef`,
-> get CRUD API routes, list/create/edit pages and menu entries — no boilerplate.
+> A universal product base for the agent era. Define a `ModuleDef`, get CRUD API routes,
+> list/create/edit pages, RBAC and machine-token access — no boilerplate.
 
 ## 为什么值得用
 
@@ -15,7 +15,7 @@
 | 声明式模块注册 | 一份 `ModuleDef` 定义表、字段、列、主键、软删、审计字段 |
 | 通用 CRUD 引擎 | 列表分页/排序/过滤、创建、更新、单条/批量删除、BigInt 安全序列化 |
 | 动态路由 | `/api/system/[model]` 与 `/admin/[model]` 共用一个引擎，新增模块零路由代码 |
-| RuoYi 表兼容 | 复用 `sys_user` / `sys_role` / `sys_menu` / `sys_dict_*` 等表，零数据迁移 |
+| 通用系统表 | 内置 `sys_user` / `sys_role` / `sys_menu` / `sys_dict_*` 等标准模型，开箱即用 |
 | 认证与权限 | JWT（jose）+ bcryptjs + RBAC 菜单/权限树 |
 | 机器接口通道 | 可选 `X-Service-Token` 放行，常量时间比较；默认关闭 |
 | 健康检查 | `/api/health` 免鉴权，容器 HEALTHCHECK 直接可用 |

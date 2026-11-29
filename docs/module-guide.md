@@ -12,7 +12,7 @@ interface ModuleDef {
   idField: string;        // 主键字段名
   idType: "bigint" | "number" | "string";
   softDelete?: boolean;       // 列表过滤 deleted=false
-  delFlagField?: string;      // RuoYi 逻辑删除字段（'0'/'2'）
+  delFlagField?: string;      // 逻辑删除字段（'0' 存在 / '2' 删除）
   timestamps?: boolean;       // 自动维护 create_time/create_by 等
   readOnly?: boolean;         // 前后端均禁写
   uiReadOnly?: boolean;       // 只隐藏 UI 入口，API 仍可写

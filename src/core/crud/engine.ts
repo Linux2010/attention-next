@@ -267,7 +267,7 @@ export function createCrud(options: CrudOptions): Crud {
     const delegate = (prisma as unknown as Record<string, any>)[module.model];
 
     if (batchDelete) {
-      // 逗号分隔批量（对齐 RuoYi DELETE /{ids} 数组路径）
+      // 逗号分隔批量删除（兼容 DELETE /{ids} 数组路径）
       const ids = id.split(",").map((s) => s.trim()).filter(Boolean);
       if (ids.length === 0) {
         return NextResponse.json({ error: "主键不能为空" }, { status: 400 });

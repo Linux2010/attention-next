@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 /**
  * GET /api/dict/type/{dictType}
- * 对齐 RuoYi GET /system/dict/data/type/{dictType}：
+ * 对齐 GET /system/dict/data/type/{dictType}：
  * 返回 sys_dict_data 中 status='0' 的启用项，按 dict_sort 升序。
  */
 export async function GET(

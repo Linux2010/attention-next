@@ -1,4 +1,4 @@
-// 系统管理模块统一配置（对标 RuoYi-Vue 的 ruoyi-admin / system）
+// 系统管理模块统一配置（通用 system 域：用户 / 角色 / 菜单 / 字典）
 // 复用核心 ModuleDef 结构，prisma 委托名即 snake_case 表名。
 // 本文件属于「nextjs-admin 基础层」，供 (app)/admin/[model] 通用页面驱动。
 

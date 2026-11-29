@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: "Attention Next",
-  description: "Schema-driven admin backend built with Next.js, Prisma and RuoYi-compatible tables",
+  description: "Agent product base built with Next.js and Prisma — declare a module, get the full stack",
 };
 
 export default function RootLayout({

@@ -12,7 +12,7 @@ export default function HomePage() {
       <div>
         <h1 className="text-2xl font-bold">Attention Next</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          基于 Next.js 15 + Prisma 6 的 RuoYi 兼容管理端实现。所有 CRUD 接口与管理页面由模块注册表驱动。
+          基于 Next.js 15 + Prisma 6 的通用 Agent 产品基座。所有 CRUD 接口与管理页面由模块注册表驱动。
         </p>
       </div>
 

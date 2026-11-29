@@ -38,7 +38,7 @@ export interface ModuleDef {
   idType: "bigint" | "number" | "string";
   /** 软删除：列表过滤 deleted=false，删除置 true */
   softDelete?: boolean;
-  /** 逻辑删除字段（RuoYi '0' 存在 / '2' 删除），优先于 softDelete */
+  /** 逻辑删除字段（'0' 存在 / '2' 删除），优先于 softDelete */
   delFlagField?: string;
   /** 自动维护 create_time / create_by / update_time / update_by */
   timestamps?: boolean;
