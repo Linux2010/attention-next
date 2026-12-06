@@ -131,9 +131,13 @@ export default function PermissionsPage() {
   const [saving, setSaving] = useState(false);
 
   // Fetch roles
+  // /api/auth/roles 返回分页对象 { list: [...] }；防御性解包，避免对象调用 filter/map 崩溃整页
   const { data: roles, isLoading: rolesLoading } = useQuery<Role[]>({
     queryKey: ["roles"],
-    queryFn: () => fetch("/api/auth/roles").then((r) => r.json()),
+    queryFn: async () => {
+      const d = await fetch("/api/auth/roles").then((r) => r.json());
+      return Array.isArray(d) ? d : (d.list ?? []);
+    },
   });
 
   // Fetch menus with assignment status
