@@ -2,7 +2,17 @@
 
 本文件记录 attention-next 的版本变化。版本号遵循 SemVer。
 
-## [Unreleased] — 定位调整（待并入 v0.2.1）
+## [0.2.1] - 2026-12-06
+
+定位落地与首个崩溃修复版本。原 v0.2.1 计划（测试补全与工程 hygiene）顺延至后续版本。
+
+### 修复
+
+- **权限管理页崩溃**：`/api/auth/roles` 返回分页对象 `{ list: [...] }`，权限管理页
+  却按裸数组消费，`roles.filter()` 抛 TypeError 导致整页白屏（所有登录用户均触发）。
+  已改为防御性解包，与用户管理页保持一致。
+
+### 定位
 
 - ⭐ **定位升级为「AI 时代的通用 Agent 产品基座」**。见 `docs/goal/README.md`。
   愿景：让构建者把注意力放在快速迭代的产品形态，而不是重复造基座。
@@ -10,6 +20,12 @@
   GitHub 仓库描述与 topics（`ruoyi` → `agent` / `ai`）。
 - 代码注释保留技术语义、去掉品牌来源标注；`sys_*` / `qrtz_*` 标准表模型不变。
 - 历史版本条目（v0.1.x / v0.2.0）中的旧名保留为事实记录，不作为当前定位表述。
+
+### 规划
+
+- 路线图扩充：`docs/goal/README.md` 迭代表补 v0.2.2（Agent 接入：ACP 宿主面 + MCP 工具面）
+  与 v0.2.3（Agent Scaffold 顺延）。方案分析见 `docs/research/agent-integration-analysis.md`，
+  版本计划见 `docs/plan/v0.2.2-plan.md` / `docs/plan/v0.2.3-plan.md`。
 
 ## [0.2.0] - 2026-11-29
 
