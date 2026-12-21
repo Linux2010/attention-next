@@ -15,8 +15,8 @@ export const SAMPLE_MODULE: ModuleDef = {
   label: "示例数据",
   idField: "id",
   idType: "number",
-  timestamps: true,
-  listColumns: [
+    timestamps: true,
+listColumns: [
     { name: "id", label: "ID" },
     { name: "name", label: "名称" },
     { name: "status", label: "状态" },

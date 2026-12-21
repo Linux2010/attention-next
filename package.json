@@ -13,7 +13,10 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db": "node scripts/db.mjs push",
+    "db:generate": "node scripts/db.mjs generate",
+    "db:seed": "node scripts/db.mjs seed"
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",
