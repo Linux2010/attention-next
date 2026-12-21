@@ -2,7 +2,7 @@
 
 本文件记录 attention-next 的版本变化。版本号遵循 SemVer。
 
-## [Unreleased] — 多数据库支持（待并入 v0.2.2）
+## [0.2.2] - 2026-12-21
 
 - ⭐ **三库矩阵**：SQLite（默认，零外部依赖开箱即跑）+ MySQL（不变）+ PostgreSQL（新增）。
 - `prisma/schema.prisma` 为 MySQL 母版，`scripts/prisma-schema.mjs` 按库生成变体（注解映射：
