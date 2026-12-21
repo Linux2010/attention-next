@@ -1,33 +1,29 @@
 # 快速开始
 
-## 1. 准备数据库
-
-本模板内置 `sys_*` / `qrtz_*` 标准系统表结构，开箱即用。
-如果你已有兼容的系统表数据库，直接把连接串填进 `.env` 即可。
-
-示例模块需要一张演示表（可选）：
-
-```sql
-CREATE TABLE demo_item (
-  id          INT AUTO_INCREMENT PRIMARY KEY,
-  name        VARCHAR(100),
-  status      VARCHAR(20),
-  create_time DATETIME
-);
-```
-
-## 2. 配置
+## 1. 准备数据库（v0.2.2 起三库可选）
 
 ```bash
 cp .env.example .env
+npm run db:seed    # 按 DB_PROVIDER 建表 + 初始数据（admin / admin123，幂等）
 ```
+
+| DB_PROVIDER | 说明 | DATABASE_URL |
+|---|---|---|
+| `sqlite`（默认） | 零外部依赖，库文件 `prisma/dev.db` | 无需设置 |
+| `mysql` | 生产推荐（RuoYi 兼容表全量支持） | `mysql://user:pass@host:3306/attention_next` |
+| `postgres` | v0.2.2 起支持 | `postgres://user:pass@host:5432/attention_next` |
+
+说明：
+- 示例表 `demo_item` 已随 schema 内置（含审计列），seed 会填充示例数据。
+- `qrtz_*` 调度表仅 MySQL 母版完整保留（Quartz 遗产，SQLite/PG 变体中为简化类型）。
+- ⚠️ 切换 DB_PROVIDER 后必须重跑 `npm run db`（重新生成 Prisma client——provider 在生成时固化）。
+
+## 2. 必要配置
 
 | 变量 | 必填 | 说明 |
 |---|---|---|
-| `DATABASE_URL` | 是 | MySQL 连接串 |
-| `JWT_SECRET` | 生产必填 | 长随机字符串；开发态有不安全的回退值 |
+| `JWT_SECRET` | 生产必填 | ≥32 字符长随机串（`openssl rand -base64 48`）；生产缺失/弱值直接拒绝启动 |
 | `SERVICE_TOKEN` | 否 | 留空即关闭机器接口通道 |
-
 ## 3. 安装与启动
 
 ```bash

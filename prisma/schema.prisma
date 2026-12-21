@@ -411,5 +411,8 @@ model demo_item {
   id          Int       @id @default(autoincrement())
   name        String?   @db.VarChar(100)
   status      String?   @db.VarChar(20)
+  create_by   String?   @default("") @db.VarChar(64)
   create_time DateTime? @db.DateTime(0)
+  update_by   String?   @default("") @db.VarChar(64)
+  update_time DateTime? @db.DateTime(0)
 }

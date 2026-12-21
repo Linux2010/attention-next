@@ -7,6 +7,7 @@ on:
     branches: [main]
 
 jobs:
+  # 主门禁：MySQL（现有 7 项门禁全量）
   verify:
     runs-on: ubuntu-latest
     env:
@@ -25,3 +26,53 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --runInBand
       - run: npm run build
+
+  # v0.2.2 多数据库：SQLite 冒烟（push + seed + native-sql 实库测试，零外部依赖）
+  verify-sqlite:
+    runs-on: ubuntu-latest
+    env:
+      DB_PROVIDER: sqlite
+      JWT_SECRET: ci-only-secret-not-used-in-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/db.mjs validate
+      - run: node scripts/db.mjs seed
+      - run: npx jest src/__tests__/native-sql.test.ts --runInBand
+      - run: npm run typecheck
+
+  # v0.2.2 多数据库：PostgreSQL 冒烟（service container + push + seed + native-sql 实库测试）
+  verify-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: attention_next_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_PROVIDER: postgres
+      DATABASE_URL: postgres://user:password@127.0.0.1:5432/attention_next_test
+      JWT_SECRET: ci-only-secret-not-used-in-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/db.mjs validate
+      - run: node scripts/db.mjs seed
+      - run: npx jest src/__tests__/native-sql.test.ts --runInBand

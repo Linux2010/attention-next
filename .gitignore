@@ -12,3 +12,9 @@ tsconfig.tsbuildinfo
 # 数据库备份产物：体积大（单个 ~77MB）且含生产数据，禁止入库
 backups/
 *.sql.gz
+
+# v0.2.2 multi-db
+prisma/dev.db
+prisma/dev.db-journal
+prisma/schema.generated/
+

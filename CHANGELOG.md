@@ -2,6 +2,19 @@
 
 本文件记录 attention-next 的版本变化。版本号遵循 SemVer。
 
+## [Unreleased] — 多数据库支持（待并入 v0.2.2）
+
+- ⭐ **三库矩阵**：SQLite（默认，零外部依赖开箱即跑）+ MySQL（不变）+ PostgreSQL（新增）。
+- `prisma/schema.prisma` 为 MySQL 母版，`scripts/prisma-schema.mjs` 按库生成变体（注解映射：
+  sqlite 全剥离 / postgres DateTime→Timestamp、Blob 移除）；`npm run db / db:seed / db:generate` 统一入口，
+  `DB_PROVIDER` 一个开关切换。
+- 新增 `prisma/seed.mjs` 初始数据（admin / admin123 + 角色 + 菜单树 + 字典 + 示例数据，幂等）。
+- SQLite 兼容修正：schema 移除非主键 autoincrement；demo_item 表补审计列（对齐引擎 timestamps 约定，
+  顺带修复 sample 模块创建失败）。
+- 原生 SQL 三库一致性测试 `native-sql.test.ts`（RBAC JOIN / 事务往返 / BigInt / del_flag）。
+- CI 三 job 矩阵：verify-mysql（主门禁不变）+ verify-sqlite + verify-postgres（service container）。
+- 三库差异记录：createMany skipDuplicates 仅 MySQL/PG 支持。
+
 ## [0.2.1] - 2026-12-06
 
 定位落地与首个崩溃修复版本。原 v0.2.1 计划（测试补全与工程 hygiene）顺延至后续版本。

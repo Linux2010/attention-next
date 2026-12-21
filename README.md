@@ -24,12 +24,14 @@
 
 ```bash
 git clone <your-fork-url> && cd attention-next
-cp .env.example .env        # 填入 DATABASE_URL 与 JWT_SECRET
-npm install                 # postinstall 会自动 prisma generate
+cp .env.example .env        # 默认 SQLite，零外部依赖；填入 JWT_SECRET
+npm install
+npm run db:seed             # 建表 + 初始数据（admin / admin123，首登请改密）
 npm run dev                 # http://localhost:3000
 ```
 
-完整步骤（含示例表 SQL）见 [docs/quickstart.md](docs/quickstart.md)。
+> v0.2.2 起支持三库：`DB_PROVIDER=sqlite（默认）| mysql | postgres`，切换后需重跑
+> `npm run db`（重新生成 Prisma client）。详见 [docs/quickstart.md](docs/quickstart.md)。
 
 ## 架构
 
